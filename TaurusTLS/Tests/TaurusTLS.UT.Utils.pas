@@ -19,65 +19,10 @@ unit TaurusTLS.UT.Utils;
 interface
 
 uses
-  System.SysUtils, System.Classes, TaurusTLSLoader;
+  System.SysUtils, System.Classes;
 
+{$IFDEF USE_FASTMM5}
 type
-  ///  <summary>
-  ///  Wrapper for the <see cref="TaurusTLSLoader.IOpenSSLLoader" used by
-  ///  TestFixtures derived from <see cref="TaurusTLS.UT.TestClassesTOsslTestBase" class.
-  ///  </summary>
-  TOsslLoader = class
-  public const
-    cEnvVarName = 'OPENSSL_PATH';
-    cShortOptName = 'osp';
-    cLongOptName = 'opensslpath';
-  private class var
-    FLoader: IOpenSSLLoader;
-    FLoadCount: FixedUInt;
-  private
-    class procedure RegisterOptions; static;
-    class function GetFromEnvVar: string; static;
-    class procedure SetPath(const Value: string); static;
-    class function GetPath: string; static;
-    class function GetLoaded: boolean; static;
-  public
-    class constructor Create;
-    class destructor Destroy;
-    ///  <summary>
-    ///  Tries to load Openssl library. Can be called multiple times.
-    ///  <returns>
-    ///  - True, if loaded successfully, or already loaded by another caller.
-    ///  - False, if it coudn't load
-    ///  </returns
-    ///  </summary>
-    class function Load: boolean; static;
-    ///  <summary>
-    ///  Tries to load Openssl library. Can be called multiple times.
-    ///  <remarks>
-    ///  Openssl Library is unloaded when equal number of calls to Load and Unload
-    ///  has made.
-    ///  </remarks>
-    ///  </summary>
-    class procedure Unload; static;
-
-    ///  <summary>
-    ///  Openssl library loading status.
-    ///  <returns>
-    ///  - True, if loaded already.
-    ///  - False, if not loaded yet or exception happend during the load.
-    ///  </returns
-    ///  </summary>
-    class property Loaded: boolean read GetLoaded;
-    ///  <summary>
-    ///  Allows to change path to the Openssl library folder
-    ///  <remarks>
-    ///  Path can be changed if Openssl library unloaded, otherwise exception is rised.
-    ///  </remarks>
-    ///  </summary>
-    class property Path: string read GetPath write SetPath;
-  end;
-
-  {$IFDEF USE_FASTMM5}
   TFastMMDebugLog = class
   public const
     cEnvVarNameDll = 'FASTMM_DEBUG_DLL';
@@ -110,17 +55,16 @@ type
   {$ENDIF}
 
 resourcestring
-  rcOssLoaderHelp = 'Specify path to OpenSSL library folder';
   rcFastMMDebugEnableHelp = 'Enable or disable detailed memory leak';
   rcFastMMLogHelp = 'Memory leak report file name.';
-{$IFDEF USE_FASTMM5}
-  {$IFDEF WIN32}
+  {$IFDEF USE_FASTMM5}
+    {$IFDEF WIN32}
   rcFastMMDllNamelHelp = 'Path to FastMM_FullDebugMode.dll';
-  {$ENDIF}
-  {$IFDEF WIN64}
+    {$ENDIF}
+    {$IFDEF WIN64}
   rcFastMMDllNamelHelp = 'Path to FastMM_FullDebugMode64.dll';
+    {$ENDIF}
   {$ENDIF}
-{$ENDIF}
 
 implementation
 
@@ -128,85 +72,7 @@ uses
   {$IFDEF USE_FASTMM5}
   FastMM5,
   {$ENDIF}
-  System.SyncObjs, DUnitX.CommandLine.Options;
-
-{ TOsslLoader }
-
-class constructor TOsslLoader.Create;
-begin
-  FLoader:=GetOpenSSLLoader;
-  Path:=GetFromEnvVar;
-  RegisterOptions;
-end;
-
-class destructor TOsslLoader.Destroy;
-begin
-  Unload;
-end;
-
-class function TOsslLoader.GetFromEnvVar: string;
-begin
-  Result:=GetEnvironmentVariable(cEnvVarName);
-end;
-
-class function TOsslLoader.GetLoaded: boolean;
-begin
-  Result:=FLoadCount > 0;
-end;
-
-class function TOsslLoader.Load: boolean;
-begin
-  Result:=Loaded;
-  if Result then
-  begin
-    TInterlocked.Increment(FLoadCount);
-    Exit(True);
-  end;
-  FLoader:=GetOpenSSLLoader;
-  Result:=FLoader.Load;
-  if Result then
-    TInterlocked.Increment(FLoadCount);
-end;
-
-class procedure TOsslLoader.Unload;
-var
-  lLoadCount: cardinal;
-  lSpinW: TSpinWait;
-
-begin
-  lSpinW.Reset;
-  repeat
-    lLoadCount:=FLoadCount;
-    if lLoadCount = 0 then
-      break;
-    if TInterlocked.CompareExchange(FLoadCount, lLoadCount-1, lLoadCount) = lLoadCount then
-      break;
-    lSpinW.SpinCycle;
-  until False;
-  if lLoadCount > 0 then
-    FLoader.Unload;
-end;
-
-class procedure TOsslLoader.RegisterOptions;
-begin
-  TOptionsRegistry.RegisterOption<string>(cLongOptName, cShortOptName,
-    rcOssLoaderHelp,
-    procedure(Value: string)
-    begin
-      Path:=Value;
-    end
-  );
-end;
-
-class function TOsslLoader.GetPath: string;
-begin
-  Result:=FLoader.OpenSSLPath;
-end;
-
-class procedure TOsslLoader.SetPath(const Value: string);
-begin
-  FLoader.OpenSSLPath:=Value;
-end;
+  DUnitX.CommandLine.Options;
 
 {$IFDEF USE_FASTMM5}
 
@@ -258,7 +124,7 @@ begin
     rcFastMMLogHelp,
     procedure(Value: string)
     begin
-      FDebudDLLName:=Value;
+      FReportFileName:=Value;
     end
   );
 end;

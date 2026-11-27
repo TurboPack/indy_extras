@@ -1,0 +1,266 @@
+object frmDownloadSession: TfrmDownloadSession
+  Padding.Left = 12.000000000000000000
+  Padding.Top = 8.000000000000000000
+  Padding.Right = 12.000000000000000000
+  Padding.Bottom = 8.000000000000000000
+  Size.Width = 800.000000000000000000
+  Size.Height = 156.000000000000000000
+  Size.PlatformDefault = False
+  OnResize = FrameResize
+  object DetailsTabs: TTabControl
+    Align = Bottom
+    Position.Y = 148.000000000000000000
+    Size.Width = 776.000000000000000000
+    Size.Height = 264.000000000000000000
+    Size.PlatformDefault = False
+    TabIndex = 0
+    TabPosition = Top
+    Visible = False
+    Sizes = (
+      776s
+      259s
+      776s
+      259s)
+    object tabTransferLog: TTabItem
+      CustomIcon = <
+        item
+        end>
+      IsSelected = True
+      Size.Width = 1.000000000000000000
+      Size.Height = 5.000000000000000000
+      Size.PlatformDefault = False
+      StyleLookup = ''
+      TabOrder = 0
+      Text = 'Transfer log'
+      ExplicitSize.cx = 50.000000000000000000
+      ExplicitSize.cy = 50.000000000000000000
+      object memTransferLog: TMemo
+        Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+        DataDetectorTypes = []
+        ReadOnly = True
+        Align = Client
+        Hint = 
+          'Read-only protocol transcript for this session. HTTP redirects a' +
+          're limited to eight followed hops. FTP logging displays UTF-8 co' +
+          'ntrol text. Select text to copy it.'
+        Size.Width = 776.000000000000000000
+        Size.Height = 259.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        ParentShowHint = False
+        ShowHint = True
+        Viewport.Width = 776.000000000000000000
+        Viewport.Height = 259.000000000000000000
+      end
+    end
+    object tabCertificates: TTabItem
+      CustomIcon = <
+        item
+        end>
+      IsSelected = False
+      Size.Width = 1.000000000000000000
+      Size.Height = 5.000000000000000000
+      Size.PlatformDefault = False
+      StyleLookup = ''
+      TabOrder = 0
+      Text = 'PKI assets: server chain'
+      ExplicitSize.cx = 50.000000000000000000
+      ExplicitSize.cy = 50.000000000000000000
+      object memCertificates: TMemo
+        Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+        DataDetectorTypes = []
+        ReadOnly = True
+        Align = Client
+        Hint = 
+          'Certificate details captured during TLS verification, followed b' +
+          'y the server-sent chain after a successful handshake. A sent cha' +
+          'in need not include the root CA. Plain HTTP and FTP have no TLS ' +
+          'certificates; an early handshake failure may leave this view emp' +
+          'ty.'
+        Size.Width = 776.000000000000000000
+        Size.Height = 259.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        ParentShowHint = False
+        ShowHint = True
+        Viewport.Width = 776.000000000000000000
+        Viewport.Height = 259.000000000000000000
+      end
+    end
+  end
+  object SessionCommands: TLayout
+    Align = Right
+    Hint = 
+      'Cancel an active session, clear a finished result, or expand its' +
+      ' diagnostic details.'
+    Margins.Left = 12.000000000000000000
+    Position.X = 692.000000000000000000
+    Position.Y = 8.000000000000000000
+    Size.Width = 96.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    ParentShowHint = False
+    ShowHint = True
+    object btnCancel: TButton
+      Align = Top
+      Hint = 
+        'While active, request cooperative cancellation; network operatio' +
+        'ns may take time to return. After worker cleanup, Clear removes ' +
+        'this row and its diagnostics. It never deletes the downloaded de' +
+        'stination file.'
+      Size.Width = 96.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Cancel'
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = CancelClick
+    end
+    object btnDetails: TButton
+      StyledSettings = [Family, Style, FontColor, Other]
+      Hint = 
+        'Expand or collapse this session'#39's transfer log and server certif' +
+        'icate-chain details. The chevron indicates whether details will ' +
+        'open or close.'
+      Position.X = 64.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 32.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = DetailsClick
+      object pathDetails: TPath
+        Align = Center
+        Data.Path = {
+          07000000000000000000000000000000010000000000E0400000A04001000000
+          0000604100000000010000000000604100004040010000000000E04000000041
+          010000000000000000004040030000000000000000000000}
+        Fill.Color = claGray
+        HitTest = False
+        Size.Width = 14.000000000000000000
+        Size.Height = 8.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+      end
+    end
+    object progressUnknown: TAniIndicator
+      Hint = 
+        'Activity indication while the transfer has no known total size. ' +
+        'This is not a percentage or a measurement of remaining time.'
+      Position.X = 68.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 28.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      ParentShowHint = False
+      ShowHint = True
+    end
+  end
+  object SessionContent: TLayout
+    Align = Client
+    Hint = 
+      'Summary of this download: source URL, destination, received byte' +
+      's and current result.'
+    Size.Width = 668.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    ParentShowHint = False
+    ShowHint = True
+    object lblURL: TLabel
+      Align = Top
+      Hint = 
+        'Download'#39's original URL, shortened in the middle when necessary.' +
+        ' Right-click and choose Copy full URL to copy the complete addre' +
+        'ss.'
+      HitTest = True
+      PopupMenu = CopyMenu
+      Size.Width = 668.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = False
+      Text = 'URL'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblFilename: TLabel
+      Align = Top
+      Hint = 
+        'Local destination filename, shortened in the middle when necessa' +
+        'ry. Right-click and choose Copy full filename for the complete p' +
+        'ath.'
+      HitTest = True
+      PopupMenu = CopyMenu
+      Position.Y = 24.000000000000000000
+      Size.Width = 668.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = False
+      Text = 'Filename'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblProgress: TLabel
+      Align = Top
+      Hint = 
+        'Actual bytes written to the temporary download file. A percentag' +
+        'e is shown only when the total size is known; total unknown does' +
+        ' not mean the transfer has stalled.'
+      HitTest = True
+      Position.Y = 48.000000000000000000
+      Size.Width = 668.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.WordWrap = False
+      Text = '0 B received / total unknown'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object barProgress: TProgressBar
+      Align = Top
+      Hint = 
+        'Progress from actual received bytes and the reported total. Hidd' +
+        'en while the total is unknown. The final destination is publishe' +
+        'd only after a successful transfer.'
+      Orientation = Horizontal
+      Position.Y = 72.000000000000000000
+      Size.Width = 668.000000000000000000
+      Size.Height = 16.000000000000000000
+      Size.PlatformDefault = False
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblStatus: TLabel
+      Align = Top
+      Hint = 
+        'Current session state and any original exception class and messa' +
+        'ge. Completed is green; Failed is red. Right-click to copy the f' +
+        'ull status.'
+      HitTest = True
+      PopupMenu = CopyMenu
+      Position.Y = 88.000000000000000000
+      Size.Width = 668.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.VertAlign = Leading
+      Text = 'Queued'
+      ParentShowHint = False
+      ShowHint = True
+    end
+  end
+  object CopyMenu: TPopupMenu
+    object mnuCopyURL: TMenuItem
+      Text = 'Copy full URL'
+      OnClick = CopyURLClick
+    end
+    object mnuCopyFilename: TMenuItem
+      Text = 'Copy full filename'
+      OnClick = CopyFilenameClick
+    end
+    object mnuCopyStatus: TMenuItem
+      Text = 'Copy status'
+      OnClick = CopyStatusClick
+    end
+  end
+end

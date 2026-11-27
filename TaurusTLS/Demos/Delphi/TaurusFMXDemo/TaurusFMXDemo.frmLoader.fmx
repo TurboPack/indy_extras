@@ -1,0 +1,448 @@
+object frmLoader: TfrmLoader
+  Size.Width = 860.000000000000000000
+  Size.Height = 791.000000000000000000
+  Size.PlatformDefault = False
+  object LoaderScroll: TScrollBox
+    Align = Client
+    Hint = 
+      'Scroll to inspect configuration, runtime information, saved desi' +
+      'gn settings and the lifecycle result log.'
+    Size.Width = 860.000000000000000000
+    Size.Height = 791.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    ParentShowHint = False
+    ShowHint = True
+    Viewport.Width = 860.000000000000000000
+    Viewport.Height = 791.000000000000000000
+    object grpConfiguration: TGroupBox
+      Hint = 
+        'Pending loader settings. Configuration is editable while inactiv' +
+        'e; library paths and suffixes are additionally limited to dynami' +
+        'c linking.'
+      Position.X = 12.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 818.000000000000000000
+      Size.Height = 196.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Configuration - editable while inactive'
+      TabOrder = 0
+      ParentShowHint = False
+      ShowHint = True
+      object chkRequireConfigFile: TCheckBox
+        Hint = 
+          'Require an existing OpenSSL configuration file. When unchecked, ' +
+          'a missing configured file is optional. When checked, an empty or' +
+          ' missing configuration filename prevents initialization. Existin' +
+          'g invalid configuration files can still cause errors. Applied on' +
+          ' Load or Initialize; editable only while inactive.'
+        Position.X = 172.000000000000000000
+        Position.Y = 148.000000000000000000
+        Size.Width = 626.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Require config file'
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object lblLibraryPath: TLabel
+        Hint = 
+          'Configured search directory while inactive (blank uses platform ' +
+          'discovery); actual loaded directory while ready. libcrypto and l' +
+          'ibssl must come from that same directory. Static targets leave t' +
+          'his empty and disabled.'
+        HitTest = True
+        Position.X = 12.000000000000000000
+        Position.Y = 32.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = False
+        Text = 'Library directory'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 4
+        TabStop = False
+      end
+      object edtLibraryPath: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 0
+        KeyboardType = URL
+        Position.X = 172.000000000000000000
+        Position.Y = 28.000000000000000000
+        Hint = 
+          'Configured search directory while inactive (blank uses platform ' +
+          'discovery); actual loaded directory while ready. libcrypto and l' +
+          'ibssl must come from that same directory. Static targets leave t' +
+          'his empty and disabled.'
+        Size.Width = 626.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        ParentShowHint = False
+        ShowHint = True
+        object btnLibraryPath: TEllipsesEditButton
+          Touch.InteractiveGestures = [LongTap]
+          CanFocus = False
+          Cursor = crArrow
+          Hint = 
+            'Choose an OpenSSL library search directory. This only changes pe' +
+            'nding text; use Load to apply it while inactive.'
+          Size.Width = 30.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          ParentShowHint = False
+          ShowHint = True
+          OnClick = BrowseLibraryPath
+        end
+      end
+      object lblConfigFile: TLabel
+        Hint = 
+          'OpenSSL configuration filename. Edit while inactive; pending tex' +
+          't is applied when you load or initialize OpenSSL. While ready, t' +
+          'he displayed value can be the effective configuration filename.'
+        HitTest = True
+        Position.X = 12.000000000000000000
+        Position.Y = 112.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = False
+        Text = 'Configuration file'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 6
+        TabStop = False
+      end
+      object edtConfigFile: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 2
+        KeyboardType = URL
+        Position.X = 172.000000000000000000
+        Position.Y = 108.000000000000000000
+        Hint = 
+          'OpenSSL configuration filename. Edit while inactive; pending tex' +
+          't is applied when you load or initialize OpenSSL. While ready, t' +
+          'he displayed value can be the effective configuration filename.'
+        Size.Width = 626.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        ParentShowHint = False
+        ShowHint = True
+        object btnConfigFile: TEllipsesEditButton
+          Touch.InteractiveGestures = [LongTap]
+          CanFocus = False
+          Cursor = crArrow
+          Hint = 
+            'Choose an OpenSSL configuration file. This only changes pending ' +
+            'text; use Load or Initialize to apply it while inactive.'
+          Size.Width = 30.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          ParentShowHint = False
+          ShowHint = True
+          OnClick = BrowseConfigFile
+        end
+      end
+      object lblSuffixes: TLabel
+        Hint = 
+          'OpenSSL library version suffix search list for dynamic linking. ' +
+          'Leave blank to use the loader'#39's defaults. Editable only while in' +
+          'active on dynamically linked targets.'
+        HitTest = True
+        Position.X = 12.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = False
+        Text = 'Library suffixes'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 5
+        TabStop = False
+      end
+      object edtSuffixes: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 1
+        KeyboardType = URL
+        Position.X = 172.000000000000000000
+        Position.Y = 68.000000000000000000
+        Hint = 
+          'OpenSSL library version suffix search list for dynamic linking. ' +
+          'Leave blank to use the loader'#39's defaults. Editable only while in' +
+          'active on dynamically linked targets.'
+        Size.Width = 626.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+    end
+    object btnToggle: TButton
+      Action = actToggleLoader
+      ImageIndex = -1
+      Position.X = 184.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 220.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object btnUnloadCover: TButton
+      Hint = 
+        'Downloads are active. Open this cover to expose Unload or Uninit' +
+        'ialize, then press that button deliberately. Unloading can inval' +
+        'idate the active TLS objects; this demo permits the experiment.'
+      Position.X = 184.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 220.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Open cover to unload'
+      Visible = False
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = OpenUnloadCover
+    end
+    object btnCloseCover: TButton
+      Hint = 
+        'Cover the unload action again without changing the OpenSSL loade' +
+        'r or cancelling downloads. The cover also closes after use or wh' +
+        'en the active download count changes.'
+      Position.X = 416.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 124.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Close cover'
+      Visible = False
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = CloseUnloadCover
+    end
+    object grpRuntime: TGroupBox
+      Hint = 
+        'Read-only information from the shared OpenSSL loader. Text field' +
+        's remain selectable so their values can be copied.'
+      Position.X = 12.000000000000000000
+      Position.Y = 268.000000000000000000
+      Size.Width = 818.000000000000000000
+      Size.Height = 192.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Runtime information - read-only'
+      TabOrder = 2
+      ParentShowHint = False
+      ShowHint = True
+      object lblVersion: TLabel
+        Hint = 
+          'Version reported by the initialized shared OpenSSL runtime. This' +
+          ' read-only field can be selected and copied.'
+        HitTest = True
+        Position.X = 12.000000000000000000
+        Position.Y = 32.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = False
+        Text = 'OpenSSL version'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 4
+      end
+      object edtVersion: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 0
+        TabStop = False
+        ReadOnly = True
+        Position.X = 172.000000000000000000
+        Position.Y = 28.000000000000000000
+        Hint = 
+          'Version reported by the initialized shared OpenSSL runtime. This' +
+          ' read-only field can be selected and copied.'
+        Size.Width = 626.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object lblState: TLabel
+        Hint = 
+          'Shared loader status: inactive follows the theme, Ready is green' +
+          ', and Failed is red. A failed load must be reset with Unload or ' +
+          'Uninitialize before retrying.'
+        HitTest = True
+        Position.X = 12.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = False
+        Text = 'Loader state'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 5
+      end
+      object edtState: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 1
+        TabStop = False
+        ReadOnly = True
+        Position.X = 172.000000000000000000
+        Position.Y = 68.000000000000000000
+        Hint = 
+          'Shared loader status: inactive follows the theme, Ready is green' +
+          ', and Failed is red. A failed load must be reset with Unload or ' +
+          'Uninitialize before retrying.'
+        Size.Width = 626.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object lblEngines: TLabel
+        Hint = 
+          'Read-only engine-directory metadata reported by OpenSSL. It may ' +
+          'be empty, including with OpenSSL versions that do not provide en' +
+          'gines.'
+        HitTest = True
+        Position.X = 12.000000000000000000
+        Position.Y = 112.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = False
+        Text = 'Engine directory'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 8
+      end
+      object edtEngines: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 2
+        TabStop = False
+        ReadOnly = True
+        Position.X = 172.000000000000000000
+        Position.Y = 108.000000000000000000
+        Hint = 
+          'Read-only engine-directory metadata reported by OpenSSL. It may ' +
+          'be empty, including with OpenSSL versions that do not provide en' +
+          'gines.'
+        Size.Width = 626.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object lblModules: TLabel
+        Hint = 
+          'Read-only module-directory metadata compiled into OpenSSL. This ' +
+          'is not necessarily the provider module directory selected by con' +
+          'figuration or environment.'
+        HitTest = True
+        Position.X = 12.000000000000000000
+        Position.Y = 152.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.WordWrap = False
+        Text = 'Module directory'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 10
+      end
+      object edtModules: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        TabOrder = 3
+        TabStop = False
+        ReadOnly = True
+        Position.X = 172.000000000000000000
+        Position.Y = 148.000000000000000000
+        Hint = 
+          'Read-only module-directory metadata compiled into OpenSSL. This ' +
+          'is not necessarily the provider module directory selected by con' +
+          'figuration or environment.'
+        Size.Width = 626.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        ParentShowHint = False
+        ShowHint = True
+      end
+    end
+    object memDesign: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      ReadOnly = True
+      Hint = 
+        'Saved design-time Loader settings for the current platform. Blan' +
+        'k configured paths mean default selection, not a resolved filesy' +
+        'stem location. Compare these settings with the runtime values ab' +
+        'ove.'
+      Position.X = 12.000000000000000000
+      Position.Y = 476.000000000000000000
+      Size.Width = 818.000000000000000000
+      Size.Height = 175.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      TabStop = False
+      ParentShowHint = False
+      ShowHint = True
+      Viewport.Width = 818.000000000000000000
+      Viewport.Height = 175.000000000000000000
+    end
+    object memStatus: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      Lines.Strings = (
+        'Edit inactive runtime settings, then load or initialize OpenSSL.'
+        
+          'Module directory is the compiled default; engine directory may b' +
+          'e unavailable.')
+      ReadOnly = True
+      Hint = 
+        'Results and errors from this demo'#39's Load, Unload, Initialize and' +
+        ' Uninitialize actions. This is the Loader log; individual transf' +
+        'er diagnostics appear in each download row.'
+      Position.X = 12.000000000000000000
+      Position.Y = 665.000000000000000000
+      Size.Width = 818.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      TabStop = False
+      ParentShowHint = False
+      ShowHint = True
+      Viewport.Width = 818.000000000000000000
+      Viewport.Height = 110.000000000000000000
+    end
+  end
+  object dlgConfigFile: TOpenDialog
+    Filter = 
+      'OpenSSL configuration (*.cnf;*.conf)|*.cnf;*.conf|All files (*.*' +
+      ')|*.*'
+    Options = [ofNoChangeDir, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    Title = 'Select OpenSSL configuration file'
+    Left = 112
+    Top = 312
+  end
+  object LoaderActions: TActionList
+    OnUpdate = LoaderActionsUpdate
+    Left = 64
+    Top = 312
+    object actToggleLoader: TAction
+      Text = 'Load'
+      Hint = 
+        'Load or unload the shared OpenSSL libraries on dynamic targets; ' +
+        'initialize or uninitialize on static targets. After a failed loa' +
+        'd, use the reset action before retrying.'
+      OnExecute = ToggleLoader
+      OnUpdate = PollLoader
+    end
+  end
+end
