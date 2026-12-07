@@ -1,3 +1,6 @@
 [submodule "submodules/DUnitX"]
 	path = submodules/DUnitX
 	url = https://github.com/VSoftTechnologies/DUnitX.git
+[submodule "TaurusTLS/demos"]
+	path = TaurusTLS/demos
+	url = git@github.com:TaurusTLS-Developers/taurustls_demos.git
